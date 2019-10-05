@@ -1,0 +1,50 @@
+# Prototypes
+
+This is a draft. Edit as things change.
+
+## Prototype 1
+
+### Goal: Intercept [LTI 1.3 Reference Implementation](https://lti-ri.imsglobal.org/) launch message.
+
+- A LTI RI platform configured with a resource link that launches LTI Shim
+- A LTI RI tool configured to accept a launch from LTI Shim
+- LTI Shim relauncher rewrites claims and attributes
+  - Remove PII - send minimum data in the launch
+  - Substitute stable pseudonymous user identifiers
+    - For first name / last name, choose a unique (no re-use) name from a pre-populated list of names of fictional characters.
+- Support only one resource link and one tool
+- Configuration can be loaded from disk (e.g. `.env` file)
+- Log all launches and attempted launches to application log file
+- Deployment to AWS
+
+## Prototype 2
+
+### Goal: Replace RI Platform with Canvas test
+
+- PIA for 'public' LTI launch to AWS ca-central-1
+- Build admin CRUD site
+  - Local user accounts for superadmins
+    - Consider different roles with different permissions in future
+    - Consider SSO (SAML) in future
+  - Data model for Platform, Deployment, Context, Resource Link, JWKs/JWKSs
+  - Key generation / import
+- Configure Canvas test with a resource link that launches LTI Shim relauncher
+  - N.B. Canvas test will be refreshed regularly
+- Configure LTI Shim relauncher to accept launch message from Canvas test
+- Ensure LTI Shim relauncher continues to launch Reference Implementation tool as before
+- Retain ability for Reference Implementation Platform to launch LTI Shim relauncher
+
+## Development of LTI 1.3 capability in an in-house tool
+
+## Prototype 3
+
+### Goal: Replace RI Tool with in-house LTI 1.3 tool
+
+- Continue development of admin CRUD site
+  - Data model for Tool
+- Configure claim/data mapping from launch data to relaunch data *TBD
+- Configure LTI tool to accept launches from LTI Shim relauncher
+  - Use a test instance, not prod
+- Configure LTI Shim relauncher to launch LTI tool
+- Retain ability for LTI Shim to launch Reference Implementation tool
+      
