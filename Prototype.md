@@ -16,6 +16,12 @@ This is a draft. Edit as things change.
 - Configuration can be loaded from disk (e.g. `.env` file)
 - Log all launches and attempted launches to application log file
 - Deployment to AWS
+  - Setup VPC
+  - Setup internet gateway
+  - Setup application load balancer
+  - Deploy Aurora MySQL instance
+  - Deploy Fargate
+  - Develop Terraform script
 
 ## Prototype 2
 
