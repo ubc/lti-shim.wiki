@@ -8,7 +8,9 @@ Note that we're using the user's browser as a relay between the platform to tool
 
 ### 3rd party initiated login endpoint (platform to tool)
 
-The initial launch to the tool doesn't contain much data. The tool will need to send back an authentication request, using the user's browser as relay. LTI requires that both GET and POST requests be supported by the tool for this request.
+The initial launch to the tool doesn't contain much data. LTI requires that both GET and POST requests be supported by the tool for this request.
+
+The tool will need to send back an authentication request, using the user's browser as relay. 
 
 #### GET/POST params
 
