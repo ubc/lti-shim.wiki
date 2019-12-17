@@ -10,7 +10,7 @@ Note that we're using the user's browser as a relay between the platform to tool
 
 The initial launch to the tool doesn't contain much data. LTI requires that both GET and POST requests be supported by the tool for this request.
 
-The tool will need to send back an authentication request, using the user's browser as relay. 
+The tool will need to send back an authentication request, using the user's browser as relay.
 
 #### GET/POST params
 
@@ -52,6 +52,11 @@ This should only be POST requests given the large size of the token. Once the `i
 
 * _state_: Note that OpenID Connect says this is only required if `state` was given in the authentication request. LTI says this is required but then also says to refer to OpenID Connect, creating an ambiguity. So to be safe, we'll mark this as required.
 * _id_token_: Sometimes just referred to as the 'token'. Contains a serialized JSON Web Token. It has been cryptographically signed using the platform's private key. The tool will need to validate the signature using the platform's public key. I'm using a library for this, so don't have any familiarity with the signature verification.
+
+#### Token Params
+
+* kid: if the platform is using JWKS to distribute public keys, we need to know the key ID in order to look up which public key we need to use to verify the signature. While this is specified in OpenID Connect (10.1), it doesn't seem to be part of the JWT spec, so I'm not sure if this is followed. The JWT library I'm using just runs through the entire set of keys looking for a match.
+
 
 ### questions
 
