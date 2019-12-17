@@ -1,7 +1,7 @@
-# JSON Web Key
+JWK is a standard for describing public and private keys using JSON.
 
 ## Key Generation
-LTI security framework does not specify who will generate the keys. It seems they want to see what market adopts before specifying one.
+LTI security framework does not specify who will generate the keys, so pretty much anything goes. It seems they want to see what the market adopts before specifying one.
 
 It probably makes more sense for the platform and the tool to independently generate their own set of keys and exchange the public keys with each other, since that's how every other public key cryptography protected services work on the internet.
 
@@ -19,7 +19,7 @@ Each key is described by a JSON object with the following params.
 
 ### Common Params
 
-Note that RFC7517 only defines these as "common" params, there's no hard requirement that they must all be present. Furthermore, LTI 1.3 only says we "should" follow RFC7517.
+Note that RFC7517 only defines these as "common" params, there's no hard requirement that they must all be present.
 
 * kty (key type): The cryptographic algorithm used to generate the key, common identifiers are registered at [IANA](https://www.iana.org/assignments/jose/jose.xhtml#web-key-types). LTI 1.3 currently only requires support for "RSA" in this field.
 
