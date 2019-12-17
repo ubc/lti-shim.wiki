@@ -55,7 +55,7 @@ This should be POST only given the large size of the token. Once the `id_token` 
 
 #### Token Params
 
-* kid: if the platform is using JWKS to distribute public keys, we need to know the key ID in order to look up which public key we need to use to verify the signature. While this is specified in OpenID Connect (10.1), it doesn't seem to be part of the JWT spec, so I'm not sure if this is followed. The JWT library I'm using just runs through the entire set of keys looking for a match.
+* kid: if the platform is using JWKS to distribute public keys, we need to know the key ID in order to look up which public key we need to use to verify the signature. We can cache the JWKS and refetch it only when we see an unfamiliar `kid` value, this would allow for key rotation. While the entire `kid` behaviour is specified in OpenID Connect (10.1), it doesn't seem to be part of the JWT spec, so I'm not sure if this is followed. The JWT library I'm using just runs through the entire set of keys looking for a match.
 
 
 ### questions
