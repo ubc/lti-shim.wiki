@@ -1,4 +1,4 @@
-JWK is a standard for describing cryptographic public and private keys using JSON. In LTI 1.3, these keys are used to sign and verify JWTs.
+JWK is a standard for describing cryptographic public and private keys using JSON. In LTI 1.3, these keys are used to sign and verify JWTs (e.g.: `id_token` in the [[authentication response|Launch-Parameters#authentication-response-platform-to-tool]]).
 
 ## Key Generation
 LTI security framework does not specify who will generate the keys, so pretty much anything goes. It seems they want to see what the market adopts before specifying one.
