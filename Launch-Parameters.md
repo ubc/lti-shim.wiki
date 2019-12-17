@@ -46,7 +46,7 @@ Required params are _italicized_.
 
 ### authentication response (platform to tool)
 
-This should only be POST requests given the large size of the token. Once the `id_token` has been validated, we need to send the user to the `target_link_uri` as specified in the `id_token`.
+This should be POST only given the large size of the token. Once the `id_token` has been validated, we need to send the user to the `target_link_uri` as specified in the `id_token`.
 
 #### POST params
 
