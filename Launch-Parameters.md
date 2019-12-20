@@ -16,7 +16,7 @@ The tool will need to send back an authentication request, using the user's brow
 
 Required params are _italicized_.
 
-* _iss_: platform ID. Required.
+* _iss_: platform ID. Required. OpenID says this needs to be a URL and Canvas just sends its own url.
 * _login_hint_: user ID. Required by LTI, but not by OpenID.
 * _target_link_uri_: Where the user should end up once the entire launch is over. The tool should verify that this actually does point to its own resources. This is also sent in the authentication response as part of the token. We should rely on the token version as that one is signed.
 * client_id: optional. Same as the authentication request's `client_id`. It seems this could be used as a way for the platform to perform automatic client registration, telling the tool what the tool's `client_id` should be(see 4.1.3 in LTI 1.3 core spec)? This seems to conflict with 
@@ -53,9 +53,26 @@ This should be POST only given the large size of the token. Once the `id_token` 
 * _state_: Note that OpenID Connect says this is only required if `state` was given in the authentication request. LTI says this is required but then also says to refer to OpenID Connect, creating an ambiguity. So to be safe, we'll mark this as required.
 * _id_token_: Sometimes just referred to as the 'token'. Contains a serialized JSON Web Token. It has been cryptographically signed using the platform's private key. The tool will need to validate the signature using the platform's public key. I'm using a library for this, so don't have any familiarity with the signature verification.
 
-#### Token Params
+#### Token params
 
-* kid: if the platform is using JWKS to distribute public keys, we need to know the key ID in order to look up which public key we need to use to verify the signature. We can cache the JWKS and refetch it only when we see an unfamiliar `kid` value, this would allow for key rotation. While the entire `kid` behaviour is specified in OpenID Connect (10.1), it doesn't seem to be part of the JWT spec, so I'm not sure if this is followed. The JWT library I'm using just runs through the entire set of keys looking for a match.
+The `id_token` should decode into a JSON with two categories of params. Header params are housekeeping values required for signature verification. 'Claims' are all other params, which in our case, is LTI specific.
+
+##### Header
+
+Lumping security related & non-LTI specific fields together as the header, so this is technically the JWT header plus OpenID Connect values.
+
+* _typ_: "JWT"
+* _alg_: "RS256", see [[JSON Web Key]] for why RS256 only.
+* kid: if the platform is using JWKS to distribute public keys, we need to know the key ID in order to look up which public key we need to use to verify the signature. We can cache the JWKS and refetch it only when we see an unfamiliar `kid` value, this would allow for key rotation. The entire `kid` behaviour is specified in OpenID Connect (10.1), not part of the JSON Web spec family, so it looks like the JSON Web libraries aren't using it (mine is running through the entire keyset instead of using a specific key). Canvas does send the `kid` param as part of the token.
+* _iss_: same as `iss` in login request: the URL of the platform.
+* _sub_: LTI requires this to to be the user's ID in the platform. Seems like it should be the same as `login_hint` but Canvas sends a different value here.
+* _aud_: same as `client_id` in previous steps. Note that this could be a single value or an array of values. If this is an array, see the `azp` definition.
+* _exp_: Expiry time for the `id_token`. Unix timestamp. If this time is past, the `id_token` must be rejected. Optional, can give a few minutes of leeway for slightly out-of-sync clocks.
+* _iat_: Time issued at. Unix timestamp. Can use this to protect against unreasonably long `exp` times. E.g.: reject all tokens issued 10 minutes ago. Would also control how long we need to store a nonce for verification.
+* _nonce_: Security value that should protect against replay & CSRF attacks. See [implementation note](https://openid.net/specs/openid-connect-core-1_0.html#NonceNotes).
+* azp: If `aud` is an array, we need to make sure that `azp` is the `client_id` we expected.
+
+##### Claims
 
 
 ### questions
