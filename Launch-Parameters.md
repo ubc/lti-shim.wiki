@@ -65,8 +65,8 @@ Lumping security related & non-LTI specific fields together as the header, so th
 * _alg_: "RS256", see [[JSON Web Key]] for why RS256 only.
 * kid: if the platform is using JWKS to distribute public keys, we need to know the key ID in order to look up which public key we need to use to verify the signature. We can cache the JWKS and refetch it only when we see an unfamiliar `kid` value, this would allow for key rotation. The entire `kid` behaviour is specified in OpenID Connect (10.1), not part of the JSON Web spec family, so it looks like the JSON Web libraries aren't using it (mine is running through the entire keyset instead of using a specific key). Canvas does send the `kid` param as part of the token.
 * _iss_: same as `iss` in login request: the URL of the platform.
-* _sub_: LTI requires this to to be the user's ID in the platform. Seems like it should be the same as `login_hint` but Canvas sends a different value here.
-* _aud_: same as `client_id` in previous steps. Note that this could be a single value or an array of values. If this is an array, see the `azp` definition.
+* _sub_: LTI requires this to to be the user's ID in the platform. Seems like it should be the same as `login_hint` but Canvas sends a different value here. Max 255 characters.
+* _aud_: Same as `client_id` in previous steps. Note that this could be a single value or an array of values. If this is an array, see the `azp` definition.
 * _exp_: Expiry time for the `id_token`. Unix timestamp. If this time is past, the `id_token` must be rejected. Optional, can give a few minutes of leeway for slightly out-of-sync clocks.
 * _iat_: Time issued at. Unix timestamp. Can use this to protect against unreasonably long `exp` times. E.g.: reject all tokens issued 10 minutes ago. Would also control how long we need to store a nonce for verification.
 * _nonce_: Security value that should protect against replay & CSRF attacks. See [implementation note](https://openid.net/specs/openid-connect-core-1_0.html#NonceNotes).
@@ -74,8 +74,44 @@ Lumping security related & non-LTI specific fields together as the header, so th
 
 ##### Claims
 
+* _https://purl.imsglobal.org/spec/lti/claim/message_type_: Must be "LtiResourceLinkRequest".
+* _https://purl.imsglobal.org/spec/lti/claim/version_: Must be "1.3.0" as a string.
+* _https://purl.imsglobal.org/spec/lti/claim/deployment_id_: A tool can be deployed in multiple places in a platform (e.g.: Link to different WeBWorK assignments). So each deployment must have a unique ID.
+* _https://purl.imsglobal.org/spec/lti/claim/target_link_uri_: Same value as login's `target_link_uri`. It's where the user should ultimately end up after the launch. Even though the spec says this should be the same as `target_link_uri`, we should rely on the value here in the token as it's signed.
+* _https://purl.imsglobal.org/spec/lti/claim/resource_link_: Contains an object with the following keys
+  * _id_: Even if the LTI link is copied or exported, the value must be changed. Max 255 characters.
+  * description
+  * title
+* given_name: User's first name.
+* family_name: User's last name.
+* name: User's full name.
+* email: User's email.
+* https://purl.imsglobal.org/spec/lti/claim/context: An object that describes where in the platform this launch is coming from, e.g. a course or whatever it defines as a context.
+  * _id_: Only required to be unique per deployment_id, but is recommended to be unique to the platform. Max 255 characters.
+  * type: An array of context values that must be chosen from [a set vocabulary](https://www.imsglobal.org/spec/lti/v1p3/#context-type-vocabulary). But every single context type listed in the spec is marked as deprecated. So I have no idea what they want here. Good thing the field is optional.
+  * label: Course code.
+  * title: Course title.
+* https://purl.imsglobal.org/spec/lti/claim/tool_platform: An object that describes the platform.
+  * _guid_: Recommended to be a UUID, unique to the `iss`. Max 255 characters.
+  * contact_email: administrative contact for the platform.
+  * description
+  * name
+  * url
+  * product_family_code
+  * version
+* https://purlimsglobal.org/spec/lti/claim/role_scope_mentor: Array of user IDs that this user can have access to. I think this is meant for scenarios like giving TAs access to only students in their tutorial section and such. This can only be sent if the user is identified as a mentor in the roles claim.
+* https://purl.imsglobal.org/spec/lti/claim/launch_presentation: How the platform should show the tool.
+  * document_target: Must be "frame", "iframe", or "window".
+  * height
+  * width
+  * return_url: Once the user has finished with the tool, the tool should redirect the user to this url.
+  * locale: IETF language, country code
+* https://purl.imsglobal.org/spec/lti/claim/lis: Supposed to contain data that originates from the student information system on the user and course.
+  * services.lis.outcome_service_url: provides an endpoint for the LTI 1.1 outcomes service, not sure why its here
+* https://purl.imsglobal.org/spec/lti/claim/custom: custom properties
 
 ### questions
 
 * can this be abbreviated to a single launch? Asking because it looks like the LTI test platform has the option to skip all the way to the last leg of the OIDC flow.
 * The state & nonce seems to serve similar security roles and has similar implementation recommendations where they advise that they should be a hash of a value stored in an HttpOnly cookie or html5 web storage. The only difference I can see is that the nonce is also included in the JWT and hence signature verified. Can't figure out why we can't just have the nonce. It seems that state is specified by OAuth2 and nonce is introduced by OpenID Connect, so it might be a case of overlapping specs. Whereas the nonce is more explicitly obvious as a security measure, the state's original intent seems to be a way for clients to store data inbetween the authentication request and response.
+* there is mention of an "anonymous launch" in which user info such as `sub` does not need to be sent. Only the `sub` field is explictly named, so I'm not sure what is the desired behaviour for other user info fields such as `login_hint`.
