@@ -15,6 +15,17 @@ This is a draft. Edit as things change.
 - Support only one resource link and one tool
 - Configuration can be loaded from disk (e.g. `.env` file)
 - Log all launches and attempted launches to application log file
+
+## Prototype Deep Link (should we support this?)
+
+The resource link in prototype 1 launches into a course level context. Deep link is intended to allow launches into a specific assignments/quizzes/etc in the course.
+
+### Goal: Intercept a [deep link](https://www.imsglobal.org/spec/lti-dl/v2p0/) message.
+
+## Prototype 2 (AWS)
+
+### Goal: Figure out how to deploy to AWS
+
 - Deployment to AWS
   - Setup VPC
   - Setup internet gateway
@@ -22,12 +33,12 @@ This is a draft. Edit as things change.
   - Deploy Aurora MySQL instance
   - Deploy Fargate
   - Develop Terraform script
+- PIA for 'public' LTI launch to AWS ca-central-1
 
-## Prototype 2
+## Prototype 3
 
 ### Goal: Replace RI Platform with Canvas test
 
-- PIA for 'public' LTI launch to AWS ca-central-1
 - Build admin CRUD site
   - Local user accounts for superadmins
     - Consider different roles with different permissions in future
@@ -42,7 +53,7 @@ This is a draft. Edit as things change.
 
 ## Development of LTI 1.3 capability in an in-house tool
 
-## Prototype 3
+## Prototype 4
 
 ### Goal: Replace RI Tool with in-house LTI 1.3 tool
 
