@@ -57,6 +57,8 @@ The resource link in prototype 1 launches into a course level context. Deep link
 
 ### Goal: Replace RI Tool with in-house LTI 1.3 tool
 
+NOTE: We probably don't need to do the tool, iPeer is being upgraded to LTI 1.3 right now (without deep linking support though).
+
 - Continue development of admin CRUD site
   - Data model for Tool
 - Configure claim/data mapping from launch data to relaunch data *TBD
