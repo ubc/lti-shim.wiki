@@ -16,24 +16,6 @@ This is a draft. Edit as things change.
 - Configuration can be loaded from disk (e.g. `.env` file)
 - Log all launches and attempted launches to application log file
 
-## Prototype LTI Advantage (are we supporting this?)
-
-The resource link in prototype 1 launches into a course level context. There are several extension specs that provide additional flexibility, LTI has grouped 3 of them under the label "LTI Advantage": assignment/grades, names/roles, and deep linking.
-
-### Assignment/Grades
-
-Sync grades back to the platform.
-
-### Names/Roles
-
-Sync course enrolment.
-
-### Deep linking
-
-Deep link is intended to allow launches into a specific assignments/quizzes/etc in the course.
-
-### Goal: Intercept a [deep link](https://www.imsglobal.org/spec/lti-dl/v2p0/) message.
-
 ## Prototype 2 (AWS)
 
 ### Goal: Figure out how to deploy to AWS
@@ -79,3 +61,21 @@ NOTE: We probably don't need to do the tool, iPeer is being upgraded to LTI 1.3 
 - Configure LTI Shim relauncher to launch LTI tool
 - Retain ability for LTI Shim to launch Reference Implementation tool
       
+
+## Prototype LTI Advantage
+
+The resource link in prototype 1 launches into a course level context. There are several extension specs that provide additional flexibility, LTI has grouped 3 of them under the label "LTI Advantage": assignment/grades, names/roles, and deep linking.
+
+### Assignment/Grades
+
+Sync grades back to the platform.
+
+### Names/Roles
+
+Sync course enrolment.
+
+### Deep linking
+
+Deep link is intended to allow launches into a specific assignments/quizzes/etc in the course.
+
+### Goal: Intercept a [deep link](https://www.imsglobal.org/spec/lti-dl/v2p0/) message.
