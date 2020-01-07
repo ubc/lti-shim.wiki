@@ -88,7 +88,11 @@ Lumping security related & non-LTI specific fields together as the header, so th
 * email: User's email.
 * https://purl.imsglobal.org/spec/lti/claim/context: An object that describes where in the platform this launch is coming from, e.g. a course or whatever it defines as a context.
   * _id_: Only required to be unique per deployment_id, but is recommended to be unique to the platform. Max 255 characters.
-  * type: An array of context values that must be chosen from [a set vocabulary](https://www.imsglobal.org/spec/lti/v1p3/#context-type-vocabulary). But every single context type listed in the spec is marked as deprecated. So I have no idea what they want here. Good thing the field is optional.
+  * type: An array of context values that must be chosen from [a set vocabulary](https://www.imsglobal.org/spec/lti/v1p3/#context-type-vocabulary). We'll probably only use the course contexts. There's three level of course classification: A course template is, for example, all MATH100 courses in every year. A course offering is all sections of MATH100 in a specific year, e.g. 2019W1 MATH100. A course section is a specific section in a specific year, e.g. 2019W1 MATH100-100. Valid values are given as a URI in the specs:
+    * http://purl.imsglobal.org/vocab/lis/v2/course#CourseTemplate
+	* http://purl.imsglobal.org/vocab/lis/v2/course#CourseOffering
+	* http://purl.imsglobal.org/vocab/lis/v2/course#CourseSection
+	* http://purl.imsglobal.org/vocab/lis/v2/course#Group
   * label: Course code.
   * title: Course title.
 * https://purl.imsglobal.org/spec/lti/claim/tool_platform: An object that describes the platform.
