@@ -84,6 +84,23 @@ Lumping security related & non-LTI specific fields together as the header, so th
   * _id_: Even if the LTI link is copied or exported, the value must be changed. Max 255 characters.
   * description
   * title
+* _https://purl.imsglobal.org/spec/lti/claim/roles_: This could just be an empty array, but if it is not empty, then at least one of the entries should come from this of vocabularies: https://www.imsglobal.org/spec/lti/v1p3/#role-vocabularies
+  * Core roles that *should* be supported by all vendors
+    * http://purl.imsglobal.org/vocab/lis/v2/system/person#Administrator
+	* http://purl.imsglobal.org/vocab/lis/v2/system/person#None
+	* http://purl.imsglobal.org/vocab/lis/v2/institution/person#Administrator
+	* http://purl.imsglobal.org/vocab/lis/v2/institution/person#Faculty
+	* http://purl.imsglobal.org/vocab/lis/v2/institution/person#Guest
+	* http://purl.imsglobal.org/vocab/lis/v2/institution/person#None
+	* http://purl.imsglobal.org/vocab/lis/v2/institution/person#Other
+	* http://purl.imsglobal.org/vocab/lis/v2/institution/person#Staff
+	* http://purl.imsglobal.org/vocab/lis/v2/institution/person#Student
+	* http://purl.imsglobal.org/vocab/lis/v2/membership#Administrator
+	* http://purl.imsglobal.org/vocab/lis/v2/membership#ContentDeveloper
+	* http://purl.imsglobal.org/vocab/lis/v2/membership#Instructor
+	* http://purl.imsglobal.org/vocab/lis/v2/membership#Learner
+	* http://purl.imsglobal.org/vocab/lis/v2/membership#Mentor
+  * Non-core roles are optional and may not have wide support.
 * given_name: User's first name.
 * family_name: User's last name.
 * name: User's full name.
