@@ -70,7 +70,8 @@ Lumping security related & non-LTI specific fields together as the header, so th
 * _sub_: LTI requires this to to be the user's ID in the platform. Seems like it should be the same as `login_hint` but Canvas sends a different value here. Max 255 characters.
 * _aud_: Same as `client_id` in previous steps. Note that this could be a single value or an array of values. If this is an array, see the `azp` definition.
 * _exp_: Expiry time for the `id_token`. Unix timestamp. If this time is past, the `id_token` must be rejected. Optional, can give a few minutes of leeway for slightly out-of-sync clocks.
-* _iat_: Time issued at. Unix timestamp. Can use this to protect against unreasonably long `exp` times. E.g.: reject all tokens issued 10 minutes ago. Would also control how long we need to store a nonce for verification.
+* _iat_: Time issued at. Unix timestamp. Can use this to protect against unreasonably long `exp` times. E.g.: reject all tokens issued 10 minutes ago. Would also control how long we need to store a nonce for verification. Automatically added by the JWT Framework library is not given.
+* _nbf_: Not before. Unix timestamp. JWT is invalid if received before this time. Automatically added by the JWT Framework library if not given.
 * _nonce_: Same value as the nonce given in the auth request.
 * azp: If `aud` is an array, we need to make sure that `azp` is the `client_id` we expected.
 
