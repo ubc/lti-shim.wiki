@@ -40,7 +40,7 @@ Required params are _italicized_.
 * _login_hint_: user ID, same value as previous step.
 * state: Can be used to store data between request & response & CSRF mitigation. Note that this is recommended but not required.
 * _response_mode_: Must be "form_post".
-* _nonce_: replay & CSRF attack mitigation.
+* _nonce_: replay & CSRF attack mitigation. See [implementation note](https://openid.net/specs/openid-connect-core-1_0.html#NonceNotes).
 * _prompt_: Must be "none".
 * lti_message_hint: if present in the login, the tool must send the same value back to the platform.
 
@@ -71,7 +71,7 @@ Lumping security related & non-LTI specific fields together as the header, so th
 * _aud_: Same as `client_id` in previous steps. Note that this could be a single value or an array of values. If this is an array, see the `azp` definition.
 * _exp_: Expiry time for the `id_token`. Unix timestamp. If this time is past, the `id_token` must be rejected. Optional, can give a few minutes of leeway for slightly out-of-sync clocks.
 * _iat_: Time issued at. Unix timestamp. Can use this to protect against unreasonably long `exp` times. E.g.: reject all tokens issued 10 minutes ago. Would also control how long we need to store a nonce for verification.
-* _nonce_: Security value that should protect against replay & CSRF attacks. See [implementation note](https://openid.net/specs/openid-connect-core-1_0.html#NonceNotes).
+* _nonce_: Same value as the nonce given in the auth request.
 * azp: If `aud` is an array, we need to make sure that `azp` is the `client_id` we expected.
 
 ##### Claims
