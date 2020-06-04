@@ -7,7 +7,7 @@ Both 2 and 3 can be used when a tool talks to the platform directly for the LTI 
 
 # Requesting an access token
 
-## JWT for Client Authentication
+## OAuth Client Credentials Grant using JWT
 
 LTI 1.3 requires that access tokens be requested using the JWT method.
 
@@ -45,13 +45,13 @@ Returns a JSON object that has an 'access_token' param. The access token will on
     "access_token" : "dkj4985kjaIAJDJ89kl8rkn5",
     "token_type" : "bearer",
     "expires_in" : 3600,
-    "scope" : "https://purl.imsglobal.org/spec/lti-ags/scope/lineitem https://purl.imsglobal.org/spec/lti-ags/scope/result/read"    
+    "scope" : "https://purl.imsglobal.org/spec/lti-ags/scope/lineitem https://purl.imsglobal.org/spec/lti-ags/scope/result/read"
 }
 ```
 
-## OAuth Client Credentials Grant
+## OAuth Client Credentials Grant using HTTP basic auth
 
-Looks like this is for other LTI specs.
+Looks like this is for non-LTI 1.3 but including it here just in case it turns out we need it.
 
 ### Request
 
@@ -87,4 +87,14 @@ The response should be a JSON object, with one of the keys being the access toke
 }     
 ```
 
+## OAuth Authorization Code Grant
+
+This is the more common browser mediated OAuth flow. I think the security spec expects that direct Tool to Platform service calls must use the client credential grants described above, so we probably don't need to worry about this. It looks like a modified form of this flow is used for the LTI launch.
+
 # Using an access token to make service calls
+
+The resulting access token needs to be included in the authorization header. I'm guessing this is referring to [RFC6750](https://tools.ietf.org/html/rfc6750). So we just need to add this header to our service calls:
+
+```http
+Authorization: Bearer <Access Token>
+```
