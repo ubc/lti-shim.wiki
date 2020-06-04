@@ -1,5 +1,5 @@
 If we include the LTI launch, then there's 3 different ways to request an OAuth access token in LTI:
-1. LTI launch's auth request & response, this page will not be covering this, see [[Launch Parameters]] for this.
+1. LTI launch's auth request & response, this page will not be covering this, see [[Launch Parameters]] for this. Also see [OAuth Authorization Code Grant](#oauth-authorization-code-grant).
 2. using a preconfigured shared secret via OAuth client credentials grant as specified in [RFC6749 Section 4.4](https://tools.ietf.org/html/rfc6749#section-4.4)
 3. using a JWT for client authentication as specified in [RFC7523 Section 2.2](https://tools.ietf.org/html/rfc7523#section-2.2)
 
