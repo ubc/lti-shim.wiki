@@ -1,7 +1,7 @@
 # LTI Shim Overview
 The LTI Shim acts like a Learning Tools Interoperability (LTI) 1.3 proxy with the goal of protecting student privacy. 
 
-* A Platform, such as Canvas, will add the LTI Shim as a Tool.
+* A Platform, such as Canvas, adds the LTI Shim as a Tool.
 * A Tool, such as the math homework system Webwork, adds the LTI Shim as a Platform. 
 
 The LTI Shim can then be configured to connect Canvas and Webwork together. LTI requests is first passed through a privacy filter that replaces real personal information with an anonymized identity (or vice versa in reverse), then forwarded to Canvas or Webwork.
