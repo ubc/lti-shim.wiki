@@ -9,7 +9,7 @@ The LTI Shim implements the LTI 1.3 spec and aims to be compatible with any LTI 
 
 It is assumed that Platforms contain real identity information and we're trying to prevent leakage of real personal information to Tools.
 
-The choice of whether to use an anonymized identity is up to the student. On the first initial launch, a student will pause on a page in the Shim to pick whether they want to permit the usage of their real identity.
+The choice of whether to use an anonymized identity is up to the student. On the first LTI launch, a student will be asked whether they want to permit the usage of their real identity.
 
 If a student permits the usage of their real identity, then the Shim will pass the personal information through as is with no modification. Such as during LTI Launch:
 
